@@ -159,6 +159,13 @@ abstract final class ArStrings {
   static const statusNoShow = 'لم يحضر';
   static const themeGallery = 'معرض الثيم';
   static const themeGalleryHint = 'مراجعة مكوّنات سماء لطيفة';
+  static const seedDemoData = 'تعبئة بيانات تجريبية';
+  static const seedDemoDataDone = 'تم تعبئة البيانات التجريبية';
+  static const clearAllData = 'مسح كل البيانات';
+  static const clearAllDataConfirm =
+      'هل تريد مسح كل بيانات العيادة؟ ستبقى بيانات المرجع (العملات والأنواع).';
+  static const clearAllDataDone = 'تم مسح بيانات العيادة';
+  static const confirm = 'تأكيد';
   static const durationMinutes = 'المدة (دقائق)';
   static const suggestFromPrevious = 'اقتراح من زيارة سابقة';
   static const weightKg = 'الوزن (كغ)';

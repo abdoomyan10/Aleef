@@ -41,3 +41,9 @@
 - `ThemeGalleryScreen` is debug-only (`kDebugMode` route `/debug/theme` + More link); not shipped in release navigation.
 - Soft shadows are omitted in long list rows (`SoftCard(elevated: false)` / list tiles).
 - Gallery review PNGs live under `docs/theme/`; widget goldens under `test/core/theme/golden/goldens/`.
+
+# Assumptions — Demo seed + integration tests
+
+- `DemoDataSeeder` is debug-only (More page under `kDebugMode`); never runs on app create. Assumes reference `seedDatabase` already populated currencies/species/vaccines/settings.
+- `clearClinicData` deletes operational tables and keeps reference tables (currencies, exchange_rates, species, breeds, vaccines, vaccine_schedule_rules, settings, expense_categories).
+- Headless clinic flow tests live in `test/integration/` (in-memory DB + temp file for reopen). The SDK `integration_test` package is listed for future device runs; CI uses `fvm flutter test test/integration/` because the `integration_test/` harness needs a device. Notifications use `FakeReminderScheduler` (no platform channels).
