@@ -216,4 +216,54 @@ abstract final class ArStrings {
   static const stockAlertsSection = 'تنبيهات المخزون';
 
   static String gapMinutes(int minutes) => 'فراغ $minutes د';
+
+  static const ownersAndPatients = 'الملاك والمرضى';
+  static const emptyOwnersFriendly = 'لا ملاك بعد، أضف أول عميل';
+  static const searchNoResults = 'لم نجد شيئاً';
+  static const searchNoResultsHint = 'جرّب إضافة مالك أو مريض جديد';
+  static const filterAll = 'الكل';
+  static const filterCats = 'قطط';
+  static const filterDogs = 'كلاب';
+  static const filterHorses = 'خيول';
+  static const addAnimal = 'إضافة حيوان';
+  static const newAppointmentForOwner = 'موعد جديد لهذا المالك';
+  static const duplicatePhoneWarning = 'يوجد مالك بنفس الرقم';
+  static const notesExpand = 'عرض المزيد';
+  static const notesCollapse = 'إخفاء';
+  static const tabOverview = 'نظرة عامة';
+  static const tabVisits = 'الزيارات';
+  static const tabWeight = 'الوزن';
+  static const tabInfo = 'المعلومات';
+  static const lastVisit = 'آخر زيارة';
+  static const nextAppointment = 'أقرب موعد';
+  static const lastWeight = 'آخر وزن';
+  static const noLastVisit = 'لا زيارات بعد';
+  static const noNextAppointment = 'لا مواعيد قادمة';
+  static const quickVisit = 'زيارة';
+  static const quickAppointment = 'موعد';
+  static const quickDispense = 'صرف';
+  static const quickDose = 'جرعات';
+  static const kgUnit = 'كغ';
+  static const yearsLabel = 'سنوات';
+  static const monthsLabel = 'أشهر';
+  static const approximateAge = 'العمر التقريبي';
+  static const sectionBasic = 'الأساسي';
+  static const sectionDetails = 'التفاصيل';
+  static const sectionEquine = 'بيانات الخيل';
+  static const speciesOther = 'أخرى';
+  static const attachments = 'مرفقات';
+  static const locationsSection = 'المواقع';
+  static const ageYears = 'سنة';
+  static const ageMonths = 'شهر';
+
+  static String ageFormatted({required int years, required int months}) {
+    if (years <= 0 && months <= 0) return '—';
+    if (years <= 0) return '$months $ageMonths';
+    if (months <= 0) return '$years $ageYears';
+    return '$years $ageYears و $months $ageMonths';
+  }
+
+  static String weightKgLabel(double kg) => '${kg.toStringAsFixed(1)} $kgUnit';
+
+  static String duplicatePhoneNamed(String name) => '$duplicatePhoneWarning: $name';
 }

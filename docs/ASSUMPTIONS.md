@@ -56,3 +56,12 @@
 - Marking «لم يحضر» reuses `GetAppointment` + `SaveAppointment` with `status: noShow` (no dedicated use case).
 - Appointment location name is omitted when no location lookup API is available; a field chip/icon still shows when `locationId != null`.
 - Today screenshots: `docs/screens/today/`; goldens under `test/features/appointments/presentation/goldens/`.
+
+# Assumptions — Owners / patients redesign
+
+- UI-only: no schema/UseCase/DI additions. List enrichment (patient avatars, species filter, search by animal/microchip) aggregates `ListOwners` + `ListPatientsByOwner` + `ListSpecies` in `OwnersListCubit` (N+1 acceptable for small/medium clinics).
+- Hidden (no source): call/WhatsApp (`url_launcher` absent), owner address/currency, debt filter, account section, photo/camera, allergies CRUD, deceased/status/soft-delete patient, vaccine action, standalone weight entry, location picker on patient form (`listLocations` has no use case), map open button (no `map_url`).
+- Locations on owner detail: unique `Location` rows from `GetPatient` for that owner's patients only (name/address text).
+- Next appointment on patient overview: `ListAppointments` 90-day range filtered by `patientId` in cubit.
+- Age helpers: `PatientAge` pure functions; birthDate wired through existing `SavePatientParams`.
+- Screenshots: `docs/screens/owners-patients/`; goldens under `test/features/owners|patients/presentation/goldens/`.
