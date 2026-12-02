@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/ar_strings.dart';
-import '../../../../core/theme/app_theme.dart';
+import '../../../../core/theme/app_tokens.dart';
 
 typedef EntityLabel<T> = String Function(T item);
 typedef EntityId<T> = int Function(T item);
@@ -74,6 +74,7 @@ class _SearchableEntityPickerState<T> extends State<SearchableEntityPicker<T>> {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -100,7 +101,7 @@ class _SearchableEntityPickerState<T> extends State<SearchableEntityPicker<T>> {
               ),
             ),
             if (widget.onAdd != null) ...[
-              const SizedBox(width: AppTheme.spacingS),
+              SizedBox(width: tokens.spacingS),
               IconButton(
                 tooltip: ArStrings.add,
                 onPressed: widget.enabled ? widget.onAdd : null,
@@ -110,10 +111,14 @@ class _SearchableEntityPickerState<T> extends State<SearchableEntityPicker<T>> {
           ],
         ),
         if (_showList && widget.enabled) ...[
-          const SizedBox(height: AppTheme.spacingS),
+          SizedBox(height: tokens.spacingS),
           Material(
-            elevation: 1,
-            borderRadius: BorderRadius.circular(AppTheme.radiusM),
+            color: tokens.surface,
+            elevation: 0,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(tokens.radiusField),
+              side: BorderSide(color: tokens.outline),
+            ),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxHeight: 200),
               child: widget.items.isEmpty

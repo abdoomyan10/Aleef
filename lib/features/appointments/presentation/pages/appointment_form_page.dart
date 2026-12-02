@@ -312,7 +312,9 @@ class _AppointmentFormViewState extends State<_AppointmentFormView> {
                     padding: const EdgeInsets.only(top: AppTheme.spacingS),
                     child: Text(
                       ArStrings.requiredField,
-                      style: TextStyle(color: Theme.of(context).colorScheme.error, fontSize: 12),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.error),
                     ),
                   ),
                 const SizedBox(height: AppTheme.spacingM),
@@ -333,7 +335,9 @@ class _AppointmentFormViewState extends State<_AppointmentFormView> {
                     padding: const EdgeInsets.only(top: AppTheme.spacingS),
                     child: Text(
                       ArStrings.requiredField,
-                      style: TextStyle(color: Theme.of(context).colorScheme.error, fontSize: 12),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.error),
                     ),
                   ),
                 const SizedBox(height: AppTheme.spacingM),

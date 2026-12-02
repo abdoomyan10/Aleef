@@ -1,7 +1,9 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/appointments/presentation/pages/appointment_form_page.dart';
+import '../../features/debug/presentation/pages/theme_gallery_screen.dart';
 import '../../features/appointments/presentation/pages/calendar_page.dart';
 import '../../features/appointments/presentation/pages/today_appointments_page.dart';
 import '../../features/inventory/presentation/pages/adjust_stock_page.dart';
@@ -213,6 +215,8 @@ GoRouter createAppRouter() {
         builder: (context, state) => const AppointmentDurationsPage(),
       ),
       GoRoute(path: '/reminders/health', builder: (context, state) => const RemindersHealthPage()),
+      if (kDebugMode)
+        GoRoute(path: '/debug/theme', builder: (context, state) => const ThemeGalleryScreen()),
       // Back-compat redirect from old home
       GoRoute(path: '/', redirect: (context, state) => '/today'),
     ],

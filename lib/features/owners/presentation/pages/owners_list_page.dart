@@ -4,8 +4,10 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/di/injection.dart';
 import '../../../../core/l10n/ar_strings.dart';
-import '../../../../core/theme/app_theme.dart';
+import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/utils/request_status.dart';
+import '../../../../core/widgets/empty_state.dart';
+import '../../../../core/widgets/gradient_header.dart';
 import '../../domain/usecases/list_owners_usecase.dart';
 import '../cubit/owners_list_cubit.dart';
 
@@ -39,17 +41,8 @@ class _OwnersListViewState extends State<_OwnersListView> {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     return Scaffold(
-      appBar: AppBar(
-        title: const Text(ArStrings.owners),
-        actions: [
-          IconButton(
-            tooltip: ArStrings.remindersHealth,
-            onPressed: () => context.push('/reminders/health'),
-            icon: const Icon(Icons.notifications_active_outlined),
-          ),
-        ],
-      ),
       floatingActionButton: FloatingActionButton(
         onPressed: () async {
           await context.push('/owners/new');
@@ -59,8 +52,19 @@ class _OwnersListViewState extends State<_OwnersListView> {
       ),
       body: Column(
         children: [
+          GradientHeader(
+            title: ArStrings.owners,
+            style: GradientHeaderStyle.primary,
+            actions: [
+              IconButton(
+                tooltip: ArStrings.remindersHealth,
+                onPressed: () => context.push('/reminders/health'),
+                icon: const Icon(Icons.notifications_active_outlined),
+              ),
+            ],
+          ),
           Padding(
-            padding: const EdgeInsets.all(AppTheme.spacingL),
+            padding: EdgeInsets.all(tokens.spacingL),
             child: TextField(
               controller: _search,
               decoration: const InputDecoration(
@@ -77,26 +81,27 @@ class _OwnersListViewState extends State<_OwnersListView> {
                   return const Center(child: CircularProgressIndicator());
                 }
                 if (state.status.isFailed) {
-                  return Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(state.errorMessage ?? ArStrings.errorGeneric),
-                        const SizedBox(height: AppTheme.spacingM),
-                        ElevatedButton(
-                          onPressed: () => context.read<OwnersListCubit>().load(),
-                          child: const Text(ArStrings.retry),
-                        ),
-                      ],
-                    ),
+                  return EmptyState(
+                    title: state.errorMessage ?? ArStrings.errorGeneric,
+                    icon: Icons.error_outline,
+                    actionLabel: ArStrings.retry,
+                    onAction: () => context.read<OwnersListCubit>().load(),
                   );
                 }
                 if (state.owners.isEmpty) {
-                  return const Center(child: Text(ArStrings.emptyOwners));
+                  return EmptyState(
+                    title: ArStrings.emptyOwners,
+                    icon: Icons.people_outline,
+                    actionLabel: ArStrings.addOwner,
+                    onAction: () async {
+                      await context.push('/owners/new');
+                      if (context.mounted) await context.read<OwnersListCubit>().load();
+                    },
+                  );
                 }
                 return ListView.separated(
                   itemCount: state.owners.length,
-                  separatorBuilder: (_, _) => const Divider(height: 1),
+                  separatorBuilder: (_, _) => Divider(height: 1, color: tokens.outline),
                   itemBuilder: (context, index) {
                     final owner = state.owners[index];
                     return ListTile(

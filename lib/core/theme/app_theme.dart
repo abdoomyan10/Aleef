@@ -1,182 +1,377 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import 'app_tokens.dart';
+
+/// Gentle Sky Material 3 theme. Spacing/radius aliases proxy [AppTokens] values.
 class AppTheme {
-  static const Color primaryColor = Color(0xff054239);
-  static const Color tertiaryColor = Color.fromARGB(255, 12, 102, 105);
-  static const Color secondaryColor = Color(0xffb9a779);
-  static const Color errorColor = Colors.redAccent;
-  static const Color surfaceColor = Color(0xffffffff);
-  static const Color backgroundColor = Color(0xffedebe0);
-  static const Color onPrimaryColor = Colors.white;
-  static const Color onSecondaryColor = Colors.black;
-  static const Color onSurfaceColor = Color(0xff161616);
-  static const Color onErrorColor = Colors.white;
+  AppTheme._();
 
-  static const Color darkSurface = Color(0xff1c1c1e);
-  static const Color darkBackground = Color(0xff121212);
-  static const Color darkOnSurface = Color(0xfff2f2f2);
+  // Proxies — source of truth is [AppTokens].
+  static const double spacingXS = AppTokens.spacingXSValue;
+  static const double spacingS = AppTokens.spacingSValue;
+  static const double spacingM = AppTokens.spacingMValue;
+  static const double spacingL = AppTokens.spacingLValue;
+  static const double spacingXL = AppTokens.spacingXLValue;
+  static const double spacingXXL = AppTokens.spacingXXLValue;
+  static const double spacingXXXL = AppTokens.spacingXXXLValue;
 
-  static const double spacingXS = 4.0;
-  static const double spacingS = 8.0;
-  static const double spacingM = 12.0;
-  static const double spacingL = 16.0;
-  static const double spacingXL = 20.0;
-  static const double spacingXXL = 24.0;
-  static const double spacingXXXL = 32.0;
-
-  static const double radiusS = 8.0;
+  static const double radiusS = AppTokens.radiusSValue;
   static const double radiusM = 12.0;
-  static const double radiusL = 16.0;
-  static const double radiusXL = 20.0;
+  static const double radiusL = AppTokens.radiusFieldValue;
+  static const double radiusXL = AppTokens.radiusCardValue;
   static const double radiusXXL = 24.0;
+  static const double radiusPill = AppTokens.radiusPillValue;
+  static const double radiusSheet = AppTokens.radiusSheetValue;
 
   static const double elevationS = 2.0;
   static const double elevationM = 4.0;
   static const double elevationL = 8.0;
   static const double elevationXL = 12.0;
 
-  static const Duration animationFast = Duration(milliseconds: 200);
-  static const Duration animationNormal = Duration(milliseconds: 300);
-  static const Duration animationSlow = Duration(milliseconds: 500);
+  static const Duration animationFast = AppTokens.durationFastValue;
+  static const Duration animationNormal = AppTokens.durationNormalValue;
+  static const Duration animationSlow = AppTokens.durationSlowValue;
+  static const Curve animationCurve = Curves.easeInOutCubic;
 
-  static ThemeData get lightTheme => _buildTheme(
-    brightness: Brightness.light,
-    background: backgroundColor,
-    surface: surfaceColor,
-    onSurface: onSurfaceColor,
-  );
+  /// Legacy color accessors (prefer [BuildContext.tokens] / ColorScheme).
+  static Color get primaryColor => AppTokens.light.primary;
+  static Color get errorColor => AppTokens.light.error;
+  static Color get surfaceColor => AppTokens.light.surface;
+  static Color get backgroundColor => AppTokens.light.background;
+  static Color get onPrimaryColor => AppTokens.light.onPrimary;
 
-  static ThemeData get darkTheme => _buildTheme(
-    brightness: Brightness.dark,
-    background: darkBackground,
-    surface: darkSurface,
-    onSurface: darkOnSurface,
-  );
+  static ThemeData get lightTheme => _build(AppTokens.light, Brightness.light);
 
-  static ThemeData _buildTheme({
-    required Brightness brightness,
-    required Color background,
-    required Color surface,
-    required Color onSurface,
-  }) {
-    final isDark = brightness == Brightness.dark;
-    return ThemeData(
-      fontFamily: 'Cairo',
-      useMaterial3: true,
+  static ThemeData get darkTheme => _build(AppTokens.dark, Brightness.dark);
+
+  static ThemeData _build(AppTokens tokens, Brightness brightness) {
+    final scheme = ColorScheme(
       brightness: brightness,
-      colorScheme: ColorScheme(
-        brightness: brightness,
-        primary: primaryColor,
-        tertiary: tertiaryColor,
-        onPrimary: onPrimaryColor,
-        secondary: secondaryColor,
-        onSecondary: onSecondaryColor,
-        error: errorColor,
-        onError: onErrorColor,
-        surface: surface,
-        onSurface: onSurface,
+      primary: tokens.primary,
+      onPrimary: tokens.onPrimary,
+      primaryContainer: tokens.surfaceHigh,
+      onPrimaryContainer: tokens.text,
+      secondary: tokens.cyan,
+      onSecondary: tokens.onPrimary,
+      secondaryContainer: tokens.surfaceHigh,
+      onSecondaryContainer: tokens.text,
+      tertiary: tokens.warm,
+      onTertiary: tokens.text,
+      tertiaryContainer: tokens.surfaceHigh,
+      onTertiaryContainer: tokens.text,
+      error: tokens.error,
+      onError: tokens.onPrimary,
+      errorContainer: tokens.errorSoft.withValues(alpha: 0.35),
+      onErrorContainer: tokens.text,
+      surface: tokens.surface,
+      onSurface: tokens.text,
+      onSurfaceVariant: tokens.textSecondary,
+      outline: tokens.outline,
+      outlineVariant: tokens.outline.withValues(alpha: 0.6),
+      shadow: tokens.deep.withValues(alpha: 0.2),
+      scrim: tokens.deep.withValues(alpha: 0.4),
+      inverseSurface: tokens.deep,
+      onInverseSurface: tokens.onPrimary,
+      inversePrimary: tokens.primaryLight,
+      surfaceTint: tokens.primary,
+    );
+
+    final textTheme = _textTheme(tokens);
+
+    final pillShape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(tokens.radiusPill),
+    );
+    final fieldBorder = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(tokens.radiusField),
+      borderSide: BorderSide(color: tokens.outline),
+    );
+
+    return ThemeData(
+      useMaterial3: true,
+      fontFamily: 'Cairo',
+      brightness: brightness,
+      colorScheme: scheme,
+      scaffoldBackgroundColor: tokens.background,
+      extensions: [tokens],
+      textTheme: textTheme,
+      primaryTextTheme: textTheme.apply(
+        bodyColor: tokens.onPrimary,
+        displayColor: tokens.onPrimary,
       ),
-      scaffoldBackgroundColor: background,
       appBarTheme: AppBarTheme(
-        backgroundColor: primaryColor,
-        foregroundColor: onPrimaryColor,
+        backgroundColor: tokens.deep,
+        foregroundColor: tokens.onPrimary,
         centerTitle: true,
-        elevation: elevationM,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(bottom: Radius.circular(radiusL)),
-        ),
-        titleTextStyle: TextStyle(
-          fontSize: 20.sp,
-          fontWeight: FontWeight.w600,
-          color: onPrimaryColor,
-        ),
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        titleTextStyle: textTheme.headlineLarge?.copyWith(color: tokens.onPrimary),
       ),
       cardTheme: CardThemeData(
-        elevation: elevationM,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusM)),
-        margin: const EdgeInsets.symmetric(horizontal: spacingL, vertical: spacingS),
-        color: surface,
-      ),
-      inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        fillColor: surface,
-        contentPadding: const EdgeInsets.symmetric(horizontal: spacingL, vertical: spacingM),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radiusM),
-          borderSide: BorderSide(color: Colors.grey.withValues(alpha: 0.3), width: 1.0),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radiusM),
-          borderSide: BorderSide(color: Colors.grey.withValues(alpha: 0.3), width: 1.0),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radiusM),
-          borderSide: const BorderSide(color: primaryColor, width: 2.0),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radiusM),
-          borderSide: const BorderSide(color: errorColor, width: 1.0),
-        ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radiusM),
-          borderSide: const BorderSide(color: errorColor, width: 2.0),
-        ),
+        color: tokens.surface,
+        elevation: 0,
+        margin: EdgeInsets.symmetric(horizontal: tokens.spacingL, vertical: tokens.spacingS),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(tokens.radiusCard)),
+        shadowColor: tokens.primary.withValues(alpha: 0.12),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: primaryColor,
-          foregroundColor: onPrimaryColor,
-          elevation: elevationM,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusM)),
-          padding: const EdgeInsets.symmetric(horizontal: spacingXL, vertical: spacingM),
-          textStyle: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w600),
+          backgroundColor: tokens.primary,
+          foregroundColor: tokens.onPrimary,
+          minimumSize: const Size(64, 52),
+          elevation: 0,
+          padding: EdgeInsets.symmetric(horizontal: tokens.spacingXL, vertical: tokens.spacingM),
+          shape: pillShape,
+          textStyle: textTheme.labelLarge,
         ),
       ),
-      floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        backgroundColor: primaryColor,
-        foregroundColor: onPrimaryColor,
-        elevation: elevationL,
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: tokens.primary,
+          foregroundColor: tokens.onPrimary,
+          minimumSize: const Size(64, 52),
+          padding: EdgeInsets.symmetric(horizontal: tokens.spacingXL, vertical: tokens.spacingM),
+          shape: pillShape,
+          textStyle: textTheme.labelLarge,
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: tokens.primary,
+          minimumSize: const Size(64, 52),
+          side: BorderSide(color: tokens.outline),
+          padding: EdgeInsets.symmetric(horizontal: tokens.spacingXL, vertical: tokens.spacingM),
+          shape: pillShape,
+          textStyle: textTheme.labelLarge,
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: tokens.primary,
+          textStyle: textTheme.labelLarge,
+        ),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: tokens.surface,
+        contentPadding: EdgeInsets.symmetric(
+          horizontal: tokens.spacingL,
+          vertical: tokens.spacingM,
+        ),
+        border: fieldBorder,
+        enabledBorder: fieldBorder,
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(tokens.radiusField),
+          borderSide: BorderSide(color: tokens.primary, width: 2),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(tokens.radiusField),
+          borderSide: BorderSide(color: tokens.error),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(tokens.radiusField),
+          borderSide: BorderSide(color: tokens.error, width: 2),
+        ),
+        hintStyle: textTheme.bodyMedium?.copyWith(color: tokens.textSecondary),
+        labelStyle: textTheme.bodyMedium?.copyWith(color: tokens.textSecondary),
+      ),
+      chipTheme: ChipThemeData(
+        backgroundColor: tokens.surfaceHigh,
+        selectedColor: tokens.primary.withValues(alpha: 0.2),
+        disabledColor: tokens.surfaceHigh.withValues(alpha: 0.5),
+        labelStyle: textTheme.bodySmall!,
+        secondaryLabelStyle: textTheme.bodySmall!,
+        padding: EdgeInsets.symmetric(horizontal: tokens.spacingS, vertical: tokens.spacingXS),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(tokens.radiusPill)),
+        side: BorderSide(color: tokens.outline),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: tokens.surface,
+        modalBackgroundColor: tokens.surface,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(tokens.radiusSheet)),
+        ),
+        showDragHandle: true,
+        dragHandleColor: tokens.outline,
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: tokens.surface,
+        indicatorColor: tokens.surfaceHigh,
+        elevation: 0,
+        height: 72,
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          final selected = states.contains(WidgetState.selected);
+          return textTheme.bodySmall?.copyWith(
+            fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+            color: selected ? tokens.primary : tokens.textSecondary,
+          );
+        }),
+        iconTheme: WidgetStateProperty.resolveWith((states) {
+          final selected = states.contains(WidgetState.selected);
+          return IconThemeData(color: selected ? tokens.primary : tokens.textSecondary, size: 24);
+        }),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: tokens.surface,
+        elevation: 0,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(tokens.radiusCard)),
+        titleTextStyle: textTheme.titleLarge,
+        contentTextStyle: textTheme.bodyMedium,
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: tokens.deep,
+        contentTextStyle: textTheme.bodyMedium?.copyWith(color: tokens.onPrimary),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(tokens.radiusField)),
+        elevation: 0,
+      ),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: tokens.primary,
+        foregroundColor: tokens.onPrimary,
+        elevation: 2,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(tokens.radiusCard)),
+      ),
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) return tokens.onPrimary;
+          return tokens.surface;
+        }),
+        trackColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) return tokens.primary;
+          return tokens.outline;
+        }),
+      ),
+      checkboxTheme: CheckboxThemeData(
+        fillColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) return tokens.primary;
+          return tokens.surface;
+        }),
+        checkColor: WidgetStatePropertyAll(tokens.onPrimary),
+        side: BorderSide(color: tokens.outline, width: 2),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(tokens.radiusS)),
+      ),
+      dividerTheme: DividerThemeData(color: tokens.outline, thickness: 1, space: 1),
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: tokens.primary,
+        linearTrackColor: tokens.surfaceHigh,
+        circularTrackColor: tokens.surfaceHigh,
       ),
       listTileTheme: ListTileThemeData(
-        contentPadding: const EdgeInsets.symmetric(horizontal: spacingL, vertical: spacingS),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusS)),
-        tileColor: surface,
-        selectedTileColor: primaryColor.withValues(alpha: 0.1),
-      ),
-      dividerTheme: DividerThemeData(
-        color: Colors.grey.withValues(alpha: isDark ? 0.4 : 0.3),
-        thickness: 1.0,
-        space: 1.0,
-      ),
-      iconTheme: IconThemeData(color: onSurface, size: 24.0),
-      textTheme: TextTheme(
-        displayLarge: TextStyle(fontSize: 32.sp, fontWeight: FontWeight.w900, color: onSurface),
-        displayMedium: TextStyle(fontSize: 28.sp, fontWeight: FontWeight.w800, color: onSurface),
-        displaySmall: TextStyle(fontSize: 24.sp, fontWeight: FontWeight.w700, color: onSurface),
-        headlineLarge: TextStyle(fontSize: 22.sp, fontWeight: FontWeight.w700, color: onSurface),
-        headlineMedium: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.w600, color: onSurface),
-        headlineSmall: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w600, color: onSurface),
-        titleLarge: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w600, color: onSurface),
-        titleMedium: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w500, color: onSurface),
-        titleSmall: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w500, color: onSurface),
-        bodyLarge: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w400, color: onSurface),
-        bodyMedium: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w400, color: onSurface),
-        bodySmall: TextStyle(
-          fontSize: 12.sp,
-          fontWeight: FontWeight.w400,
-          color: onSurface.withValues(alpha: 0.7),
+        contentPadding: EdgeInsets.symmetric(
+          horizontal: tokens.spacingL,
+          vertical: tokens.spacingS,
         ),
-        labelLarge: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w500, color: onSurface),
-        labelMedium: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w500, color: onSurface),
-        labelSmall: TextStyle(
-          fontSize: 10.sp,
-          fontWeight: FontWeight.w500,
-          color: onSurface.withValues(alpha: 0.7),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(tokens.radiusS)),
+        iconColor: tokens.textSecondary,
+        textColor: tokens.text,
       ),
+      iconTheme: IconThemeData(color: tokens.text, size: 24),
+      dividerColor: tokens.outline,
     );
   }
 
-  static const Curve animationCurve = Curves.easeInOutCubic;
+  static TextTheme _textTheme(AppTokens tokens) {
+    return TextTheme(
+      headlineLarge: TextStyle(
+        fontFamily: 'Cairo',
+        fontSize: 22,
+        fontWeight: FontWeight.w700,
+        color: tokens.text,
+        height: 1.3,
+      ),
+      titleLarge: TextStyle(
+        fontFamily: 'Cairo',
+        fontSize: 16,
+        fontWeight: FontWeight.w600,
+        color: tokens.text,
+        height: 1.35,
+      ),
+      titleMedium: TextStyle(
+        fontFamily: 'Cairo',
+        fontSize: 14,
+        fontWeight: FontWeight.w600,
+        color: tokens.text,
+        height: 1.35,
+      ),
+      titleSmall: TextStyle(
+        fontFamily: 'Cairo',
+        fontSize: 12,
+        fontWeight: FontWeight.w600,
+        color: tokens.textSecondary,
+        height: 1.35,
+      ),
+      bodyLarge: TextStyle(
+        fontFamily: 'Cairo',
+        fontSize: 16,
+        fontWeight: FontWeight.w400,
+        color: tokens.text,
+        height: 1.45,
+      ),
+      bodyMedium: TextStyle(
+        fontFamily: 'Cairo',
+        fontSize: 14,
+        fontWeight: FontWeight.w400,
+        color: tokens.text,
+        height: 1.45,
+      ),
+      bodySmall: TextStyle(
+        fontFamily: 'Cairo',
+        fontSize: 12,
+        fontWeight: FontWeight.w400,
+        color: tokens.textSecondary,
+        height: 1.4,
+      ),
+      labelLarge: TextStyle(
+        fontFamily: 'Cairo',
+        fontSize: 15,
+        fontWeight: FontWeight.w600,
+        color: tokens.text,
+        height: 1.3,
+      ),
+      labelMedium: TextStyle(
+        fontFamily: 'Cairo',
+        fontSize: 12,
+        fontWeight: FontWeight.w500,
+        color: tokens.textSecondary,
+        height: 1.3,
+      ),
+      labelSmall: TextStyle(
+        fontFamily: 'Cairo',
+        fontSize: 10,
+        fontWeight: FontWeight.w500,
+        color: tokens.textSecondary,
+        height: 1.3,
+      ),
+      displayLarge: TextStyle(
+        fontFamily: 'Cairo',
+        fontSize: 32,
+        fontWeight: FontWeight.w700,
+        color: tokens.text,
+      ),
+      displayMedium: TextStyle(
+        fontFamily: 'Cairo',
+        fontSize: 28,
+        fontWeight: FontWeight.w700,
+        color: tokens.text,
+      ),
+      displaySmall: TextStyle(
+        fontFamily: 'Cairo',
+        fontSize: 24,
+        fontWeight: FontWeight.w700,
+        color: tokens.text,
+      ),
+      headlineMedium: TextStyle(
+        fontFamily: 'Cairo',
+        fontSize: 20,
+        fontWeight: FontWeight.w600,
+        color: tokens.text,
+      ),
+      headlineSmall: TextStyle(
+        fontFamily: 'Cairo',
+        fontSize: 18,
+        fontWeight: FontWeight.w600,
+        color: tokens.text,
+      ),
+    );
+  }
 }

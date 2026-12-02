@@ -31,3 +31,13 @@
 - Appointment duration defaults and morning digest hour live in `settings` keys (`appointment_duration_*_min`, `morning_digest_hour`).
 - Before opening a file DB whose `user_version` is below the target schema, `SqliteDatabaseOpener` copies a `.bak` beside the DB file.
 - Appointment form: pick owner then patient via searchable lists (with add-owner / add-patient pushes); edit mode loads via `GetAppointmentUseCase` and saves with `excludeId` on conflict check; reminders still refresh through `SaveAppointmentUseCase` → `rebuildAll()`.
+
+# Assumptions — Gentle Sky theme
+
+- Design tokens live in `AppTokens` (`ThemeExtension`); `AppTheme.spacing*` / radii / durations are numeric proxies of the same values.
+- ColorScheme is built explicitly from tokens (no `ColorScheme.fromSeed`). ThemeMode remains `system`.
+- Status colors: scheduled=primary, attended=success, completed=textSecondary, cancelled=errorSoft, noShow=warm, emergency=error+icon, expiring=warning, expired=error.
+- `SpeciesAvatar` maps `isEquine` → horse-like pet icon; Arabic/English name hints (قط/cat, كلب/dog, طائر/bird) otherwise default pets outline.
+- `ThemeGalleryScreen` is debug-only (`kDebugMode` route `/debug/theme` + More link); not shipped in release navigation.
+- Soft shadows are omitted in long list rows (`SoftCard(elevated: false)` / list tiles).
+- Gallery review PNGs live under `docs/theme/`; widget goldens under `test/core/theme/golden/goldens/`.

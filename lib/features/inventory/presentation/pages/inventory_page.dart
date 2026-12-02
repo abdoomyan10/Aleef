@@ -6,8 +6,10 @@ import 'package:share_plus/share_plus.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/domain/quantity.dart';
 import '../../../../core/l10n/ar_strings.dart';
-import '../../../../core/theme/app_theme.dart';
+import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/utils/request_status.dart';
+import '../../../../core/widgets/empty_state.dart';
+import '../../../../core/widgets/gradient_header.dart';
 import '../../domain/usecases/build_shortage_share_text_usecase.dart';
 import '../../domain/usecases/list_stock_overview_usecase.dart';
 import '../cubit/inventory_cubit.dart';
@@ -52,29 +54,8 @@ class _InventoryViewState extends State<_InventoryView> {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     return Scaffold(
-      appBar: AppBar(
-        title: const Text(ArStrings.inventory),
-        actions: [
-          IconButton(
-            tooltip: ArStrings.suppliers,
-            onPressed: () => context.push('/inventory/suppliers'),
-            icon: const Icon(Icons.local_shipping_outlined),
-          ),
-          IconButton(
-            tooltip: ArStrings.shareShortages,
-            onPressed: () async {
-              final cubit = context.read<InventoryCubit>();
-              await cubit.prepareShareText();
-              final text = cubit.state.shareText;
-              if (text != null && text.isNotEmpty) {
-                await SharePlus.instance.share(ShareParams(text: text));
-              }
-            },
-            icon: const Icon(Icons.share_outlined),
-          ),
-        ],
-      ),
       floatingActionButton: FloatingActionButton(
         tooltip: ArStrings.addProduct,
         onPressed: () async {
@@ -85,8 +66,31 @@ class _InventoryViewState extends State<_InventoryView> {
       ),
       body: Column(
         children: [
+          GradientHeader(
+            title: ArStrings.inventory,
+            style: GradientHeaderStyle.primary,
+            actions: [
+              IconButton(
+                tooltip: ArStrings.suppliers,
+                onPressed: () => context.push('/inventory/suppliers'),
+                icon: const Icon(Icons.local_shipping_outlined),
+              ),
+              IconButton(
+                tooltip: ArStrings.shareShortages,
+                onPressed: () async {
+                  final cubit = context.read<InventoryCubit>();
+                  await cubit.prepareShareText();
+                  final text = cubit.state.shareText;
+                  if (text != null && text.isNotEmpty) {
+                    await SharePlus.instance.share(ShareParams(text: text));
+                  }
+                },
+                icon: const Icon(Icons.share_outlined),
+              ),
+            ],
+          ),
           Padding(
-            padding: const EdgeInsets.all(AppTheme.spacingL),
+            padding: EdgeInsets.all(tokens.spacingL),
             child: TextField(
               controller: _search,
               decoration: const InputDecoration(
@@ -103,25 +107,27 @@ class _InventoryViewState extends State<_InventoryView> {
                   return const Center(child: CircularProgressIndicator());
                 }
                 if (state.status.isFailed) {
-                  return Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(state.errorMessage ?? ArStrings.errorGeneric),
-                        ElevatedButton(
-                          onPressed: () => context.read<InventoryCubit>().load(),
-                          child: const Text(ArStrings.retry),
-                        ),
-                      ],
-                    ),
+                  return EmptyState(
+                    title: state.errorMessage ?? ArStrings.errorGeneric,
+                    icon: Icons.error_outline,
+                    actionLabel: ArStrings.retry,
+                    onAction: () => context.read<InventoryCubit>().load(),
                   );
                 }
                 if (state.items.isEmpty) {
-                  return const Center(child: Text(ArStrings.emptyInventory));
+                  return EmptyState(
+                    title: ArStrings.emptyInventory,
+                    icon: Icons.inventory_2_outlined,
+                    actionLabel: ArStrings.addProduct,
+                    onAction: () async {
+                      await context.push('/inventory/products/new');
+                      if (context.mounted) await context.read<InventoryCubit>().load();
+                    },
+                  );
                 }
                 return ListView.separated(
                   itemCount: state.items.length,
-                  separatorBuilder: (_, _) => const Divider(height: 1),
+                  separatorBuilder: (_, _) => Divider(height: 1, color: tokens.outline),
                   itemBuilder: (context, i) {
                     final item = state.items[i];
                     return ListTile(

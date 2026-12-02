@@ -156,6 +156,9 @@ abstract final class ArStrings {
   static const statusScheduled = 'مجدول';
   static const statusAttended = 'حضر';
   static const statusCancelled = 'ملغى';
+  static const statusNoShow = 'لم يحضر';
+  static const themeGallery = 'معرض الثيم';
+  static const themeGalleryHint = 'مراجعة مكوّنات سماء لطيفة';
   static const durationMinutes = 'المدة (دقائق)';
   static const suggestFromPrevious = 'اقتراح من زيارة سابقة';
   static const weightKg = 'الوزن (كغ)';
