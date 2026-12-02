@@ -12,11 +12,11 @@ void main() {
     verifier = SchemaVerifier(GeneratedHelper());
   });
 
-  test('SchemaVerifier: open at v1 then migrateAndValidate', () async {
-    final connection = await verifier.startAt(1);
+  test('SchemaVerifier: open at v2 then migrateAndValidate', () async {
+    final connection = await verifier.startAt(2);
     final db = AppDatabase(connection);
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 1);
+    await verifier.migrateAndValidate(db, 2);
   });
 
   test('current AppDatabase schema validates against itself', () async {

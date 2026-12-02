@@ -8,7 +8,7 @@ void main() {
     final db = await openTestDatabase();
     addTearDown(db.close);
 
-    expect(db.schemaVersion, 1);
+    expect(db.schemaVersion, 2);
 
     final tables = await db
         .customSelect(
@@ -41,6 +41,8 @@ void main() {
       'stock_movements',
       'prescriptions',
       'prescription_items',
+      'prescription_templates',
+      'prescription_template_items',
       'invoices',
       'invoice_items',
       'payments',

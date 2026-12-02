@@ -15,3 +15,19 @@
 - Owner debt is query-only (not stored).
 - `drift_dev schema dump` CLI failed on drift/drift_dev preview mismatch; schema v1 is verified via sqlite_master + seed checks. `drift_schemas/` holds a version marker for later dumps.
 - Exchange: `toBase = amountMinor * 10000 * 10^baseDecimals / (unitsPerUsdE4 * 10^fromDecimals)` with half-up integer rounding.
+
+# Assumptions — Phase 2
+
+- Schema bumped to **v2** in one migration: appointment type/status/recurrence/location; visit examination/treatment; product sell price/currency, category, Rx flag, dose_mg_per_kg, concentration_mg_per_ml; prescription item duration_text; prescription template tables.
+- `products.sell_currency_id` is nullable for migration safety; UI requires a currency when saving a product with a price.
+- Dose calculator uses product `dose_mg_per_kg` and `concentration_mg_per_ml` when set; the clinician may override both in the calculator UI. Output volume uses Quantity ×100 (ml). Disclaimer: assistant reference only.
+- Appointment `is_completed` is kept for v1 compatibility; v2 writes `status` and mirrors completed ↔ `is_completed`.
+- Recurrence rules stored as JSON text in `recurrence_rule`: `{"freq":"weekly"|"every_n_days","interval":N,"until":"ISO8601"}`. Occurrences materialised as independent rows within a 90-day horizon.
+- Conflict check ignores `cancelled` appointments; adjacent (touching) intervals are allowed; overlapping intervals conflict unless type is `emergency` with explicit override.
+- Field appointments (`location_id`) and visit `kind=field` require `species.is_equine`.
+- Travel fee on a field visit adds an `invoice_items` row with `kind=travel` on the visit's draft invoice.
+- Stock invariant: for each batch, `qty_remaining == SUM(stock_movements.qty_delta)` (soft-deleted batches excluded from overview).
+- New packages (approved with Phase 2 plan): `share_plus`, `image_picker`, `flutter_image_compress`. Weight chart uses CustomPainter (no `fl_chart`). Calendar UI is custom (no calendar package).
+- Appointment duration defaults and morning digest hour live in `settings` keys (`appointment_duration_*_min`, `morning_digest_hour`).
+- Before opening a file DB whose `user_version` is below the target schema, `SqliteDatabaseOpener` copies a `.bak` beside the DB file.
+- Appointment form: pick owner then patient via searchable lists (with add-owner / add-patient pushes); edit mode loads via `GetAppointmentUseCase` and saves with `excludeId` on conflict check; reminders still refresh through `SaveAppointmentUseCase` → `rebuildAll()`.

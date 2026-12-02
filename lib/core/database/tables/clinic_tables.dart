@@ -15,6 +15,10 @@ class Appointments extends Table with Timestamps, SoftDelete {
   TextColumn get title => text()();
   TextColumn get notes => text().nullable()();
   BoolColumn get isCompleted => boolean().withDefault(const Constant(false))();
+  TextColumn get type => textEnum<AppointmentType>().withDefault(const Constant('checkup'))();
+  TextColumn get status => textEnum<AppointmentStatus>().withDefault(const Constant('scheduled'))();
+  TextColumn get recurrenceRule => text().nullable()();
+  IntColumn get locationId => integer().nullable().references(Locations, #id)();
 }
 
 class Visits extends Table with Timestamps, SoftDelete {
@@ -25,7 +29,9 @@ class Visits extends Table with Timestamps, SoftDelete {
   TextColumn get kind => textEnum<VisitKind>()();
   DateTimeColumn get visitedAt => dateTime()();
   TextColumn get chiefComplaint => text().nullable()();
+  TextColumn get examination => text().nullable()();
   TextColumn get diagnosis => text().nullable()();
+  TextColumn get treatment => text().nullable()();
   TextColumn get notes => text().nullable()();
   IntColumn get locationId => integer().nullable().references(Locations, #id)();
   IntColumn get travelFeeMinor => integer().nullable()();

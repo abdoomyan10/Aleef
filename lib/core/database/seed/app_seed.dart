@@ -153,14 +153,24 @@ Future<void> seedDatabase(AppDatabase db) async {
         );
   }
 
-  await db
-      .into(db.settings)
-      .insert(
-        SettingsCompanion.insert(
-          key: 'clinic_name',
-          value: 'عيادة أليف',
-          createdAt: Value(now),
-          updatedAt: Value(now),
-        ),
-      );
+  Future<void> setting(String key, String value) async {
+    await db
+        .into(db.settings)
+        .insert(
+          SettingsCompanion.insert(
+            key: key,
+            value: value,
+            createdAt: Value(now),
+            updatedAt: Value(now),
+          ),
+        );
+  }
+
+  await setting('clinic_name', 'عيادة أليف');
+  await setting('appointment_duration_checkup_min', '30');
+  await setting('appointment_duration_vaccine_min', '20');
+  await setting('appointment_duration_surgery_min', '90');
+  await setting('appointment_duration_follow_up_min', '20');
+  await setting('appointment_duration_emergency_min', '45');
+  await setting('morning_digest_hour', '7');
 }
