@@ -13,6 +13,8 @@ class GradientHeader extends StatelessWidget {
     this.actions = const [],
     this.style = GradientHeaderStyle.hero,
     this.leading,
+    this.bottomRadius,
+    this.titleWidget,
   });
 
   final String title;
@@ -21,6 +23,12 @@ class GradientHeader extends StatelessWidget {
   final GradientHeaderStyle style;
   final Widget? leading;
 
+  /// Bottom corner radius; defaults to [AppTokens.radiusSheet].
+  final double? bottomRadius;
+
+  /// When set, replaces the default title [Text].
+  final Widget? titleWidget;
+
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
@@ -28,10 +36,14 @@ class GradientHeader extends StatelessWidget {
         ? tokens.heroGradient
         : tokens.primaryGradient;
     final onGradient = tokens.onPrimary;
+    final radius = bottomRadius ?? tokens.radiusSheet;
 
     return Container(
       width: double.infinity,
-      decoration: BoxDecoration(gradient: gradient),
+      decoration: BoxDecoration(
+        gradient: gradient,
+        borderRadius: BorderRadius.vertical(bottom: Radius.circular(radius)),
+      ),
       padding: EdgeInsetsDirectional.fromSTEB(
         tokens.spacingL,
         tokens.spacingXXL,
@@ -53,10 +65,14 @@ class GradientHeader extends StatelessWidget {
                   SizedBox(width: tokens.spacingS),
                 ],
                 Expanded(
-                  child: Text(
-                    title,
-                    style: Theme.of(context).textTheme.headlineLarge?.copyWith(color: onGradient),
-                  ),
+                  child:
+                      titleWidget ??
+                      Text(
+                        title,
+                        style: Theme.of(
+                          context,
+                        ).textTheme.headlineLarge?.copyWith(color: onGradient),
+                      ),
                 ),
                 ...actions.map(
                   (a) => IconTheme(

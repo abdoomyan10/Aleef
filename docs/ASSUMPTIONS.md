@@ -47,3 +47,12 @@
 - `DemoDataSeeder` is debug-only (More page under `kDebugMode`); never runs on app create. Assumes reference `seedDatabase` already populated currencies/species/vaccines/settings.
 - `clearClinicData` deletes operational tables and keeps reference tables (currencies, exchange_rates, species, breeds, vaccines, vaccine_schedule_rules, settings, expense_categories).
 - Headless clinic flow tests live in `test/integration/` (in-memory DB + temp file for reopen). The SDK `integration_test` package is listed for future device runs; CI uses `fvm flutter test test/integration/` because the `integration_test/` harness needs a device. Notifications use `FakeReminderScheduler` (no platform channels).
+
+# Assumptions — Today shell redesign
+
+- `doctor_name` setting is optional: greeting is generic when missing; when present the header shows `د. …`.
+- Due-vaccine cards stay hidden on Today (no list-dues use case wired in the UI yet). Stock alerts come from `ListStockOverview` (low / expiring* / expired only).
+- Shell FAB quick-add routes: appointment `/appointments/new`, visit+patient `/owners`, owner `/owners/new`, receive stock `/inventory`, dose calculator `/pharmacy/dose-calculator`.
+- Marking «لم يحضر» reuses `GetAppointment` + `SaveAppointment` with `status: noShow` (no dedicated use case).
+- Appointment location name is omitted when no location lookup API is available; a field chip/icon still shows when `locationId != null`.
+- Today screenshots: `docs/screens/today/`; goldens under `test/features/appointments/presentation/goldens/`.

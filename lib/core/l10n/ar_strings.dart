@@ -200,4 +200,20 @@ abstract final class ArStrings {
   static const confirmDispense = 'تأكيد الصرف';
   static const concentration = 'التركيز مغ/مل';
   static const checkWarnings = 'فحص التنبيهات';
+  static const quickAdd = 'إضافة سريعة';
+  static const greetingGeneric = 'مرحباً';
+  static const greetingDoctorPrefix = 'مرحباً د.';
+  static const summaryTotal = 'الكل';
+  static const summaryWaiting = 'بانتظار';
+  static const summaryDone = 'منتهية';
+  static const summaryAlerts = 'تنبيهات';
+  static const nextUp = 'التالي';
+  static const jumpToToday = 'اليوم';
+  static const markNoShowAction = 'لم يحضر';
+  static const inProgress = 'جاري';
+  static const fieldVisitShort = 'ميداني';
+  static const emptyAppointmentsFriendly = 'لا مواعيد في هذا اليوم. أضف موعداً أو اختر يوماً آخر.';
+  static const stockAlertsSection = 'تنبيهات المخزون';
+
+  static String gapMinutes(int minutes) => 'فراغ $minutes د';
 }

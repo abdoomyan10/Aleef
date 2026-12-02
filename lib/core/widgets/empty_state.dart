@@ -43,8 +43,8 @@ class EmptyState extends StatelessWidget {
             ],
             if (actionLabel != null && onAction != null) ...[
               SizedBox(height: tokens.spacingXL),
-              SizedBox(
-                width: 200,
+              ConstrainedBox(
+                constraints: const BoxConstraints(minWidth: 160, maxWidth: 280),
                 child: GradientButton(label: actionLabel!, onPressed: onAction),
               ),
             ],
