@@ -1,0 +1,67 @@
+/// Arabic UI strings (RTL-only app; no ARB).
+abstract final class ArStrings {
+  static const appName = 'أليف';
+  static const owners = 'الملاك';
+  static const patients = 'المرضى';
+  static const addOwner = 'إضافة مالك';
+  static const editOwner = 'تعديل مالك';
+  static const ownerDetails = 'تفاصيل المالك';
+  static const addPatient = 'إضافة مريض';
+  static const editPatient = 'تعديل مريض';
+  static const patientDetails = 'تفاصيل المريض';
+  static const searchHint = 'بحث بالاسم أو الهاتف...';
+  static const name = 'الاسم';
+  static const phone = 'الهاتف';
+  static const phoneAlt = 'هاتف بديل';
+  static const notes = 'ملاحظات';
+  static const save = 'حفظ';
+  static const cancel = 'إلغاء';
+  static const delete = 'حذف';
+  static const retry = 'إعادة المحاولة';
+  static const emptyOwners = 'لا يوجد ملاك بعد';
+  static const emptyPatients = 'لا يوجد مرضى لهذا المالك';
+  static const requiredField = 'هذا الحقل مطلوب';
+  static const species = 'النوع';
+  static const breed = 'السلالة';
+  static const sex = 'الجنس';
+  static const birthDate = 'تاريخ الميلاد';
+  static const color = 'اللون';
+  static const microchip = 'الشريحة';
+  static const passportNo = 'رقم الجواز';
+  static const usage = 'الاستخدام';
+  static const location = 'الموقع';
+  static const equineFields = 'بيانات الخيل';
+  static const remindersHealth = 'صحة التذكيرات';
+  static const notificationPermission = 'إذن الإشعارات';
+  static const exactAlarmPermission = 'إذن المنبه الدقيق';
+  static const batteryOptimizationStatus = 'تجاهل تحسين البطارية';
+  static const permissionGranted = 'ممنوح';
+  static const permissionDenied = 'مرفوض';
+  static const permissionUnknown = 'غير معروف';
+  static const sendTestNotification = 'إرسال إشعار تجريبي';
+  static const scheduleTestNotification = 'جدولة إشعار تجريبي';
+  static const scheduleIn1Minute = 'بعد دقيقة';
+  static const scheduleIn3Minutes = 'بعد 3 دقائق';
+  static const scheduleIn5Minutes = 'بعد 5 دقائق';
+  static const pickScheduleDelay = 'اختر موعد الجدولة';
+  static const lastScheduledAt = 'وقت الجدولة';
+  static const pendingScheduledNotifications = 'الإشعارات المجدولة حالياً';
+  static const noPendingNotifications = 'لا توجد إشعارات مجدولة';
+  static const exactAlarmDeniedHint = 'يجب السماح بالمنبهات الدقيقة لجدولة التذكيرات';
+  static const openExactAlarmSettings = 'فتح إعدادات المنبه الدقيق';
+  static const samsungBatteryHint =
+      'على أجهزة Samsung: الإعدادات ← التطبيقات ← أليف ← البطارية ← بدون تقييد، '
+      'وأزل التطبيق من قائمة النوم العميق لضمان وصول التذكيرات.';
+  static const rebuildReminders = 'إعادة جدولة التذكيرات';
+  static const loading = 'جاري التحميل...';
+  static const errorGeneric = 'حدث خطأ. حاول مرة أخرى.';
+  static const successSaved = 'تم الحفظ';
+  static const patientsOfOwner = 'مرضى المالك';
+  static const noResults = 'لا نتائج';
+  static const male = 'ذكر';
+  static const female = 'أنثى';
+  static const selectSpecies = 'اختر النوع';
+  static const selectBreed = 'اختر السلالة';
+  static const selectUsage = 'الاستخدام';
+  static const home = 'الرئيسية';
+}

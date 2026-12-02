@@ -1,0 +1,48 @@
+name: template
+description: "Aleef veterinary clinic offline app."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.10.8
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  equatable: ^2.0.8
+  get_it: ^9.2.1
+  flutter_screenutil: ^5.9.3
+  flutter_bloc: ^9.1.1
+  path_provider: ^2.1.5
+  path: ^1.9.1
+  drift: 2.34.0
+  sqlite3_flutter_libs: ^0.5.39
+  go_router: ^16.2.4
+  intl: ^0.20.2
+  flutter_local_notifications: ^19.4.2
+  timezone: ^0.10.1
+  flutter_timezone: ^4.1.1
+  permission_handler: ^12.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  build_runner: ^2.12.2
+  mocktail: ^1.0.4
+  drift_dev: 2.34.0
+  bloc_test: ^10.0.0
+
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/Cairo-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Cairo-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Cairo-Bold.ttf
+          weight: 700
